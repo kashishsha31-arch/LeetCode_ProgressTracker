@@ -1,16 +1,15 @@
 class Solution {
-     private static final long MAX = 2_000_000_000L; 
-    public int nthUglyNumber(int n, int a, int b, int c) {
-        
+    private static final long MAX = 2_000_000_000L;   // answer is at most 2 billion
 
-        
- long ab = lcm(a, b);
+    public int nthUglyNumber(int n, int a, int b, int c) {
+        // Overlap numbers (first common number of each pair, and of all three)
+        long ab = lcm(a, b);
         long bc = lcm(b, c);
         long ac = lcm(a, c);
         long abc = lcm(ab, c);
 
         // Guessing range
-        long low = 1; long high = MAX;
+        long low = 1, high = MAX;
 
         while (low < high) {
             long mid = low + (high - low) / 2;          // guess the middle
@@ -47,6 +46,4 @@ class Solution {
         }
         return result * y;
     }
-
-
-    }
+}
