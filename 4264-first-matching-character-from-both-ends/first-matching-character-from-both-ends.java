@@ -9,10 +9,12 @@ class Solution {
            if(arr[i]==arr[n-i-1])
             {
             min=Math.min(min,i);
-            break;
+            
+            return min;
             }
         }
-return min == Integer.MAX_VALUE ? -1:min;        
+        return -1;
+//return min == Integer.MAX_VALUE ? -1:min;        
     }
    
 }
